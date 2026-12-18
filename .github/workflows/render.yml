@@ -25,7 +25,7 @@ jobs:
       - name: Gambar frame
         run: |
           node cartoon/make.mjs proyek/scene.js frames --part ${{ matrix.part }}/20
-          ffmpeg -loglevel error -framerate 24 -i frames/%04d.png -c:v libx264 -crf 17 -pix_fmt yuv420p part.mp4
+          ffmpeg -loglevel error -framerate 30 -i frames/%04d.png -c:v libx264 -crf 17 -pix_fmt yuv420p part.mp4
           mv part.mp4 part-$(printf '%02d' ${{ matrix.part }}).mp4
       - uses: actions/upload-artifact@v4
         with:
